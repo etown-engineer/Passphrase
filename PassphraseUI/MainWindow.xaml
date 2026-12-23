@@ -1,0 +1,200 @@
+﻿<Window x:Class="PassphraseUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Passphrase Generator"
+        Width="560"
+        Height="460"
+        MinWidth="500"
+        MinHeight="420"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+
+        <!-- Labels -->
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+
+        <!-- Combo boxes -->
+        <Style x:Key="InputComboBox" TargetType="ComboBox">
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Primary button -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6">
+                            <ContentPresenter
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background"
+                                        Value="#1D4ED8"/>
+                            </Trigger>
+
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background"
+                                        Value="#1E40AF"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Secondary button -->
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="16,5"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="28">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Application heading -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,26">
+
+            <TextBlock Text="Passphrase Generator"
+                       FontSize="25"
+                       FontWeight="Bold"
+                       Foreground="#172B4D"
+                       Margin="0,0,0,5"/>
+        </StackPanel>
+
+        <!-- Configuration options -->
+        <Grid Grid.Row="1" Margin="0,0,0,22">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0">
+
+                <TextBlock Text="Passphrase length"
+                           Style="{StaticResource FieldLabel}"/>
+
+                <ComboBox x:Name="LengthComboBox"
+                          Style="{StaticResource InputComboBox}"
+                          SelectedIndex="1">
+
+                    <ComboBoxItem Content="Short (6 words)" Tag="Short"/>
+                    <ComboBoxItem Content="Medium (8 words)" Tag="Medium"/>
+                    <ComboBoxItem Content="Long (12 words)" Tag="Long"/>
+
+                </ComboBox>
+
+            </StackPanel>
+
+            <StackPanel Grid.Column="2">
+
+                <TextBlock Text="Join character"
+                           Style="{StaticResource FieldLabel}"/>
+
+                <ComboBox x:Name="JoinCharacterComboBox"
+                          Style="{StaticResource InputComboBox}"
+                          SelectedIndex="1">
+
+                    <ComboBoxItem Content="None" Tag="None"/>
+                    <ComboBoxItem Content="Dash ( - )" Tag="Dash"/>
+                    <ComboBoxItem Content="Underscore ( _ )" Tag="Underscore"/>
+
+                </ComboBox>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- Generate button -->
+        <Button x:Name="GenerateButton"
+                Grid.Row="2"
+                Content="Generate Passphrase"
+                Style="{StaticResource PrimaryButton}"
+                Margin="0,0,0,22" Click="GenerateButton_Click"/>
+
+        <!-- Passphrase output -->
+        <Grid Grid.Row="3">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Grid.Row="0"
+                       Text="Generated passphrase"
+                       Style="{StaticResource FieldLabel}"/>
+
+            <TextBox x:Name="PassphraseTextBox"
+                     Grid.Row="1"
+                     IsReadOnly="True"
+                     FontFamily="Consolas"
+                     FontSize="18"
+                     FontWeight="SemiBold"
+                     Foreground="#172B4D"
+                     Background="White"
+                     BorderBrush="#CBD5E1"
+                     BorderThickness="1"
+                     Padding="12"
+                     VerticalContentAlignment="Center"
+                     TextAlignment="Center"
+                     TextWrapping="Wrap"
+                     AutomationProperties.Name="Generated passphrase"/>
+
+        </Grid>
+
+        <!-- Copy button -->
+        <Button x:Name="CopyButton"
+                Grid.Row="4"
+                Content="Copy to Clipboard"
+                Style="{StaticResource SecondaryButton}"
+                HorizontalAlignment="Right"
+                Margin="0,14,0,0"
+                IsEnabled="False" Click="CopyButton_Click"/>
+
+    </Grid>
+
+</Window>
